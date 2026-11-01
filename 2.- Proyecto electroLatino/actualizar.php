@@ -3,7 +3,32 @@
 require_once __DIR__ . '/includes/config.php';
 exigirPostValido();
 
-cabecera('Funcionalidad pendiente');
+cabecera('Actualizar');
+
+$id = filter_input(
+    INPUT_POST,
+    'producto_id',
+    FILTER_VALIDATE_INT
+);
+
+$cantidad = filter_input(
+    INPUT_POST,
+    'cantidad',
+    FILTER_VALIDATE_INT
+);
+
+if ($id === false || $id === null || 
+    !isset($_SESSION['carrito'][$id]) || !isset($cantidad) || $cantidad < 0) {
+    http_response_code(400);
+    exit('Producto o cantidad no válidado');
+}
+
+if ($cantidad === 0) {
+        unset($_SESSION['carrito'][$id]);
+} else {
+        $_SESSION['carrito'][$id] = $cantidad;
+}
+
+volver('carrito.php');
+
 ?>
-<div class="panel"><h1>Actualizar cantidad</h1><p>Esta operación se completará en la segunda clase.</p><a href="carrito.php">Volver</a></div>
-<?php pie(); ?>
