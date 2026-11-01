@@ -19,10 +19,11 @@ function unidadesCarrito(): int {
 
 // Esta función se completará cuando el carrito ya exista.
 function totalCarrito(array $productos): float {
-    $total = 0;
+    $total = 0.0;
     foreach($_SESSION['carrito'] as $id => $cantidad) {
-        $producto = $productos[$id];
-        $total += ($producto['precio'] * $cantidad);
+        if (isset($productos[$id])){
+            $total += ($productos[$id]['precio'] * $cantidad);
+        }
     }
     return $total;
 }
