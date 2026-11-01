@@ -2,6 +2,7 @@
 /**inspección y regeneración de sesión. */
 require_once __DIR__ . '/includes/config.php';
 
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') { // si venimos por post, comprobamos que sea valido
     exigirPostValido();
     session_regenerate_id(true);

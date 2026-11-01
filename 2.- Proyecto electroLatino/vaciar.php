@@ -10,5 +10,3 @@ $_SESSION['carrito'] = [];
 volver('carrito.php')
 
 ?>
-<div class="panel"><h1>Vaciar carrito</h1><p>Esta operación se completará en la segunda clase.</p><a href="carrito.php">Volver</a></div>
-<?php pie(); ?>
