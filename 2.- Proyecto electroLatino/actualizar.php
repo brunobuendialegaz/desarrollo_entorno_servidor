@@ -1,6 +1,7 @@
 <?php
 /** actualizar cantidad mediante la sesión. */
 require_once __DIR__ . '/includes/config.php';
+require_once __DIR__ . '/includes/productos.php';
 exigirPostValido();
 
 cabecera('Actualizar');
@@ -18,7 +19,7 @@ $cantidad = filter_input(
 );
 
 if ($id === false || $id === null || 
-    !isset($_SESSION['carrito'][$id]) || !isset($cantidad) || $cantidad < 0) {
+    !isset($productos[$id]) || !isset($cantidad) || $cantidad < 0) {
     http_response_code(400);
     exit('Producto o cantidad no válidado');
 }
