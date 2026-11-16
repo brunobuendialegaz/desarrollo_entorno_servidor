@@ -1,0 +1,7 @@
+# Nunca publicar credenciales locales.
+.env
+
+# No versionar registros ni copias de seguridad con datos de clase.
+*.log
+copias/
+*.backup
