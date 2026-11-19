@@ -33,7 +33,7 @@ function bd(): PDO
 
     $ruta = dirname(__DIR__) . '/config/database.local.php';
 
-    $config = isfile($ruta) ? require $ruta : [];
+    $config = is_file($ruta) ? require $ruta : [];
 
     if (!is_array($config)) {
         throw new RuntimeException("La configuración de la base de datos no es válida");
@@ -76,5 +76,11 @@ function bd(): PDO
         ]
     );
 
+    $conexion->exec("SET TIME ZONE 'UTC'");
+    $conexion->exec("SET client_encoding TO 'UTF8'");
+
+    $pdo = $conexion;
+
+    return $pdo;
     // EJ01:FIN
 }
